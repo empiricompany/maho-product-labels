@@ -33,7 +33,7 @@ class MM_ProductLabels_Model_Rule extends Mage_Rule_Model_Abstract
     }
 
     #[\Override]
-    public function getConditionsInstance()
+    public function getConditionsInstance(): Mage_Rule_Model_Condition_Combine
     {
         return Mage::getModel('productlabels/rule_condition_combine');
     }

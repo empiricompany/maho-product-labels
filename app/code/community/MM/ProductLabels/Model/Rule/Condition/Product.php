@@ -74,7 +74,7 @@ class MM_ProductLabels_Model_Rule_Condition_Product extends Mage_CatalogRule_Mod
      * Adds the relative date operators to the date input types.
      */
     #[\Override]
-    public function loadOperatorOptions()
+    public function loadOperatorOptions(): static
     {
         parent::loadOperatorOptions();
 
@@ -142,7 +142,7 @@ class MM_ProductLabels_Model_Rule_Condition_Product extends Mage_CatalogRule_Mod
      * (and the one the widget prints back after the row is applied).
      */
     #[\Override]
-    public function getValueElementType()
+    public function getValueElementType(): string
     {
         return $this->getInputType() === 'date' ? 'text' : parent::getValueElementType();
     }
