@@ -17,7 +17,7 @@ class MM_ProductLabels_Model_Resource_Rule extends Mage_Core_Model_Resource_Db_A
     }
 
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         $now = Mage::app()->getLocale()->formatDateForDb('now');
         $object->setData('updated_at', $now);
@@ -31,7 +31,7 @@ class MM_ProductLabels_Model_Resource_Rule extends Mage_Core_Model_Resource_Db_A
     }
 
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         if ($object instanceof MM_ProductLabels_Model_Rule && $object->getId()) {
             $ruleId = (int) $object->getId();
@@ -46,7 +46,7 @@ class MM_ProductLabels_Model_Resource_Rule extends Mage_Core_Model_Resource_Db_A
     }
 
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         if ($object instanceof MM_ProductLabels_Model_Rule && $object->getId()) {
             $ruleId = (int) $object->getId();
