@@ -35,7 +35,7 @@ class MM_ProductLabels_Block_Adminhtml_Rule_Edit_Tab_General extends Mage_Adminh
     }
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $helper = Mage::helper('productlabels');
         $model = Mage::registry('productlabels_rule');

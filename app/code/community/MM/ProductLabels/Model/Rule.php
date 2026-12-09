@@ -42,7 +42,7 @@ class MM_ProductLabels_Model_Rule extends Mage_Rule_Model_Abstract
      * Labels have no actions; the abstract rule requires the instance.
      */
     #[\Override]
-    public function getActionsInstance()
+    public function getActionsInstance(): Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine
     {
         return Mage::getModel('catalogrule/rule_action_collection');
     }

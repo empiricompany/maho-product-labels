@@ -20,14 +20,14 @@ class MM_ProductLabels_Block_Adminhtml_Rule_Grid extends Mage_Adminhtml_Block_Wi
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $this->setCollection(Mage::getResourceModel('productlabels/rule_collection'));
         return parent::_prepareCollection();
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $helper = Mage::helper('productlabels');
         $this->addColumn('rule_id', [

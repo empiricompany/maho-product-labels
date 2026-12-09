@@ -38,7 +38,7 @@ class MM_ProductLabels_Block_Adminhtml_Rule_Edit_Tab_Conditions extends Mage_Adm
     }
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $model = Mage::registry('productlabels_rule');
         $form = new Maho\Data\Form();

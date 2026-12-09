@@ -35,7 +35,7 @@ class MM_ProductLabels_Block_Adminhtml_Rule_Edit extends Mage_Adminhtml_Block_Wi
     }
 
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         $model = Mage::registry('productlabels_rule');
         if ($model && $model->getId()) {

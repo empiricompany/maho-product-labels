@@ -40,7 +40,7 @@ class MM_ProductLabels_Model_Rule_Condition_Product extends Mage_CatalogRule_Mod
     }
 
     #[\Override]
-    public function loadAttributeOptions()
+    public function loadAttributeOptions(): static
     {
         $attributes = [];
         $productAttributes = Mage::getResourceSingleton('catalog/product')
@@ -106,7 +106,7 @@ class MM_ProductLabels_Model_Rule_Condition_Product extends Mage_CatalogRule_Mod
      * timestamp by _comparisonTimestamp().
      */
     #[\Override]
-    public function getOperatorForValidate()
+    public function getOperatorForValidate(): string
     {
         return match ($this->getOperator()) {
             self::OPERATOR_TODAY_GE => '>=',
@@ -153,7 +153,7 @@ class MM_ProductLabels_Model_Rule_Condition_Product extends Mage_CatalogRule_Mod
      * @return string|int|float|bool|array<mixed>|null
      */
     #[\Override]
-    public function getValue()
+    public function getValue(): array|bool|float|int|string|null
     {
         if ($this->getInputType() === 'date') {
             return $this->getData('value');
@@ -200,7 +200,7 @@ class MM_ProductLabels_Model_Rule_Condition_Product extends Mage_CatalogRule_Mod
      * @param mixed $validatedValue
      */
     #[\Override]
-    public function validateAttribute($validatedValue)
+    public function validateAttribute($validatedValue): bool
     {
         if ($this->getInputType() !== 'date') {
             return parent::validateAttribute($validatedValue);

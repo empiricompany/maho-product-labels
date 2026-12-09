@@ -60,7 +60,7 @@ class MM_ProductLabels_Block_Adminhtml_Rule_Edit_Tab_Label extends Mage_Adminhtm
     }
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $helper = Mage::helper('productlabels');
         $model = Mage::registry('productlabels_rule');
@@ -103,7 +103,7 @@ class MM_ProductLabels_Block_Adminhtml_Rule_Edit_Tab_Label extends Mage_Adminhtm
                 continue;
             }
             $storeIds = [];
-            foreach ($website->getStores() as $store) {
+            foreach ((array) $website->getStores() as $store) {
                 if ($store instanceof Mage_Core_Model_Store) {
                     $storeIds[] = (int) $store->getId();
                 }
