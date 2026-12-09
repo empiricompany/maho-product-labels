@@ -163,10 +163,10 @@ class MM_ProductLabels_Block_Adminhtml_Rule_Edit_Tab_Products_Grid extends Mage_
             'renderer' => 'adminhtml/widget_grid_column_renderer_iconoptions',
             'filter' => 'adminhtml/widget_grid_column_filter_iconoptions',
             'icons' => [
-                Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE => 'eye-off',
-                Mage_Catalog_Model_Product_Visibility::VISIBILITY_IN_CATALOG => 'layout-grid',
-                Mage_Catalog_Model_Product_Visibility::VISIBILITY_IN_SEARCH => 'search',
-                Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH => ['layout-grid', 'search'],
+                Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE => ['icons' => ['eye-off']],
+                Mage_Catalog_Model_Product_Visibility::VISIBILITY_IN_CATALOG => ['icons' => ['layout-grid']],
+                Mage_Catalog_Model_Product_Visibility::VISIBILITY_IN_SEARCH => ['icons' => ['search']],
+                Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH => ['icons' => ['layout-grid', 'search']],
             ],
         ]);
         $this->addColumn('status', [
@@ -179,8 +179,8 @@ class MM_ProductLabels_Block_Adminhtml_Rule_Edit_Tab_Products_Grid extends Mage_
             'renderer' => 'adminhtml/widget_grid_column_renderer_iconoptions',
             'filter' => 'adminhtml/widget_grid_column_filter_iconoptions',
             'icons' => [
-                Mage_Catalog_Model_Product_Status::STATUS_ENABLED => ['icon' => 'circle', 'variant' => 'filled', 'class' => 'grid-icon-value--on'],
-                Mage_Catalog_Model_Product_Status::STATUS_DISABLED => ['icon' => 'circle', 'variant' => 'filled', 'class' => 'grid-icon-value--off'],
+                Mage_Catalog_Model_Product_Status::STATUS_ENABLED => ['icons' => ['circle'], 'variant' => 'filled', 'class' => 'grid-icon-value--on'],
+                Mage_Catalog_Model_Product_Status::STATUS_DISABLED => ['icons' => ['circle'], 'variant' => 'filled', 'class' => 'grid-icon-value--off'],
             ],
         ]);
         $this->addColumn('websites', [
